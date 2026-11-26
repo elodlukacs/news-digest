@@ -1,8 +1,8 @@
 # News Digest (The Daily Brief)
 
-A self-hosted, AI-curated newspaper. It reads your RSS feeds in full, triages what matters, and writes per-category digests with DeepSeek — with a Good News mode, keyword filters that also search Google News, and prompt lenses. The homepage researches any story you name (background, trigger, escalation, where it stands now) from news outlets worldwide. Around it: a morning briefing, chat about any summary, a job board, movie/TV releases, and MindGames, a cognitive-resilience toolkit for spotting bias and manipulation.
+A self-hosted, AI-curated newspaper. It reads your RSS feeds in full, triages what matters, and writes per-category digests with DeepSeek — with a Good News mode, keyword filters that also search Google News, and prompt lenses. The homepage researches any story you name (background, trigger, escalation, where it stands now) from news outlets worldwide. Around it: a morning briefing, chat about any summary, and MindGames, a cognitive-resilience toolkit for spotting bias and manipulation.
 
-![Screenshot](screenshot.png)
+![Screenshot](screenshot-2026-11.png)
 
 ![React](https://img.shields.io/badge/React-19-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
@@ -33,14 +33,9 @@ A self-hosted, AI-curated newspaper. It reads your RSS feeds in full, triages wh
 - Send summaries to Telegram with one click
 - Pull-to-refresh on mobile
 
-### Widgets
+### News Widgets
 
-- Job board — aggregated from 12 sources (incl. direct Greenhouse/Lever/Ashby/Workable boards) with AI filtering driven by a configurable `JOB_PROFILE`
-- Upcoming movies & TV shows (TMDB) with detail modals
 - Hacker News top posts
-- Weather forecast (Open-Meteo)
-- Cryptocurrency prices (CoinGecko)
-- RON exchange rates (Frankfurter)
 - Trending topics from your feeds
 - PBS Headlines
 
@@ -89,7 +84,7 @@ Based on the "Mental Antibody" implementation spec and the "Engineering Cognitiv
 | Frontend | React 19, TypeScript, Tailwind CSS 4, Vite, ShadCN UI, Recharts |
 | Backend | Express 5, better-sqlite3 (WAL mode), rss-parser |
 | AI | DeepSeek (deepseek-flash default, deepseek-v4-pro) |
-| APIs | Google News, GDELT, Wikipedia, TMDB, CoinGecko, Open-Meteo, Frankfurter, Hacker News, PBS |
+| APIs | Google News, GDELT, Wikipedia, Hacker News, PBS |
 
 ## Getting Started
 
@@ -128,7 +123,6 @@ DEEPSEEK_API_KEY=       # https://platform.deepseek.com
 NEWS_SEARCH=            # set to "off" to disable Google News searches
 TELEGRAM_BOT_TOKEN=     # BotFather on Telegram
 TELEGRAM_CHAT_ID=       # Your chat ID
-TMDB_API_KEY=           # https://www.themoviedb.org/settings/api
 DB_PATH=                # SQLite path (default: ./newsreader.db)
 PORT=                   # Server port (default: 3001)
 
@@ -211,9 +205,7 @@ cd client && npm run build  # outputs to client/dist/
 4. **Browse history** using the Archive panel in the left sidebar
 5. **Chat** about any summary using the chat panel below the article
 6. **Send to Telegram** using the button next to the Refresh button
-7. **Browse jobs** from the Jobs page (aggregated from 12 sources, configurable via `JOB_PROFILE`)
-8. **Discover new releases** in the Movies & TV page
-9. **Train your mind** with the MindGames cognitive resilience dashboard
+7. **Train your mind** with the MindGames cognitive resilience dashboard
 
 ## Project Structure
 
@@ -251,9 +243,8 @@ news-reader/
 │   │   ├── summaries.js        # Summary generation + history
 │   │   ├── chat.js             # AI chat about summaries
 │   │   ├── briefing.js         # Morning briefing generation
-│   │   ├── jobs.js             # Job board (12 sources + AI filter)
 │   │   ├── stats.js            # LLM usage + trending
-│   │   ├── widgets.js          # Weather, crypto, rates, HN, releases
+│   │   ├── widgets.js          # Hacker News, headlines
 │   │   ├── homepage.js         # Newspaper grid homepage
 │   │   ├── settings.js         # User preferences (theme, etc.)
 │   │   ├── telegram.js         # Send-to-Telegram
@@ -274,12 +265,6 @@ news-reader/
 │   │   ├── rss.js              # RSS parsing
 │   │   ├── telegram.js         # Telegram bot integration
 │   │   └── fetchWithTimeout.js # HTTP with timeout
-│   ├── jobs/                   # Job aggregator
-│   │   ├── sources.js          # 11 aggregator fetchers + ALL_SOURCES registry
-│   │   ├── sources-ats.js      # Direct Greenhouse/Lever/Ashby/Workable boards
-│   │   ├── profile.js          # JOB_PROFILE — configurable role/seniority/region
-│   │   ├── ai-filter.js        # AI relevance filtering (reads JOB_PROFILE)
-│   │   └── common.js           # Shared job utilities
 │   └── middleware/             # Express middleware
 ├── AGENTS.md                   # Agent instructions & architecture reference
 └── vercel.json                 # Vercel deployment config
