@@ -1,6 +1,6 @@
-# News Digest
+# News Digest (The Daily Brief)
 
-AI-powered news aggregation and summarization platform with a newspaper-inspired editorial UI. Fetches RSS feeds, summarizes them using LLM APIs, and presents everything in a clean, multi-column layout with real-time widgets.
+A self-hosted, AI-curated newspaper. It reads your RSS feeds in full, triages what matters, and writes per-category digests with DeepSeek — with a Good News mode, keyword filters that also search Google News, and prompt lenses. The homepage researches any story you name (background, trigger, escalation, where it stands now) from news outlets worldwide. Around it: a morning briefing, chat about any summary, a job board, movie/TV releases, and MindGames, a cognitive-resilience toolkit for spotting bias and manipulation.
 
 ![Screenshot](screenshot.png)
 
@@ -14,8 +14,11 @@ AI-powered news aggregation and summarization platform with a newspaper-inspired
 
 ### Core News
 
-- RSS feed aggregation with AI-powered summarization
-- Provider fallback system (Groq / OpenRouter) with automatic failover
+- Topic research homepage — name a story and get its background, timeline and current state from Google News, GDELT, Wikipedia and opted-in category feeds
+- RSS feed aggregation with AI-powered summarization; headline triage picks the stories that matter instead of the first N items
+- Good News button — a digest of only the positive stories
+- Keyword filter that also searches Google News; prompt lenses to reframe a summary
+- Feed health tracking with pause suggestions for failing feeds
 - Summary history with date-based archive navigation
 - Article-level caching to minimize redundant API calls
 - Sentiment analysis and topic extraction per article section
@@ -26,7 +29,7 @@ AI-powered news aggregation and summarization platform with a newspaper-inspired
 
 - Chat with AI about any summary ("Ask about this news")
 - Morning briefing — cross-category daily digest
-- Model selection — switch between Llama and MiniMax2.7
+- Model selection — switch between DeepSeek Flash and DeepSeek V4 Pro
 - Send summaries to Telegram with one click
 - Pull-to-refresh on mobile
 
@@ -74,9 +77,9 @@ Based on the "Mental Antibody" implementation spec and the "Engineering Cognitiv
 
 - 4 newspaper color themes (Classic, Broadsheet, Evening, Morning)
 - Three-column layout: left sidebar, main content, right sidebar
-- Editorial typography: Playfair Display, Lora, Inter, Source Sans 3
+- Editorial typography: Literata, Source Serif 4, Inter, Source Sans 3
 - LLM usage statistics with live provider quota tracking
-- 5-column newspaper grid homepage with article images
+- Mobile menu with swipe-to-open and safe-area support
 - Server-synced theme preference
 
 ## Tech Stack
@@ -85,8 +88,8 @@ Based on the "Mental Antibody" implementation spec and the "Engineering Cognitiv
 |-------|-----------|
 | Frontend | React 19, TypeScript, Tailwind CSS 4, Vite, ShadCN UI, Recharts |
 | Backend | Express 5, better-sqlite3 (WAL mode), rss-parser |
-| AI | Groq (openai/gpt-oss-20b), OpenRouter (minimax/minimax-m2.7) |
-| APIs | TMDB, CoinGecko, Open-Meteo, Frankfurter, Hacker News, PBS |
+| AI | DeepSeek (deepseek-flash default, deepseek-v4-pro) |
+| APIs | Google News, GDELT, Wikipedia, TMDB, CoinGecko, Open-Meteo, Frankfurter, Hacker News, PBS |
 
 ## Getting Started
 
@@ -118,11 +121,11 @@ npm install
 Edit `server/.env` with your API keys:
 
 ```env
-# Required — at least one LLM provider
-GROQ_API_KEY=           # https://console.groq.com
-OPENROUTER_API_KEY=     # https://openrouter.ai
+# Required — DeepSeek is the only LLM provider
+DEEPSEEK_API_KEY=       # https://platform.deepseek.com
 
 # Optional
+NEWS_SEARCH=            # set to "off" to disable Google News searches
 TELEGRAM_BOT_TOKEN=     # BotFather on Telegram
 TELEGRAM_CHAT_ID=       # Your chat ID
 TMDB_API_KEY=           # https://www.themoviedb.org/settings/api
@@ -267,7 +270,7 @@ news-reader/
 │   │   ├── spectrum.js         # News spectrum
 │   │   └── bias-radar/         # Bias radar (decode, related, timeline, daily-quiz, steelman, missing-story)
 │   ├── lib/                    # Shared utilities
-│   │   ├── llm.js              # LLM provider fallback (Groq → OpenRouter)
+│   │   ├── llm.js              # DeepSeek client (timeout + retry)
 │   │   ├── rss.js              # RSS parsing
 │   │   ├── telegram.js         # Telegram bot integration
 │   │   └── fetchWithTimeout.js # HTTP with timeout
